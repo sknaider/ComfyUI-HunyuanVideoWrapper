@@ -14,7 +14,7 @@ from .hyvideo.diffusion.schedulers import FlowMatchDiscreteScheduler
 
 from .hyvideo.diffusion.schedulers.scheduling_dpmsolver_multistep import DPMSolverMultistepScheduler
 from .hyvideo.diffusion.schedulers.scheduling_sasolver import SASolverScheduler
-from. hyvideo.diffusion.schedulers.scheduling_unipc_multistep import UniPCMultistepScheduler
+from .hyvideo.diffusion.schedulers.scheduling_unipc_multistep import UniPCMultistepScheduler
 
 scheduler_mapping = {
     "FlowMatchDiscreteScheduler": FlowMatchDiscreteScheduler,
@@ -80,7 +80,7 @@ def standardize_lora_key_format(lora_sd):
         if "img_attn.qkv" in k:
             k = k.replace("img_attn.qkv", "img_attn_qkv")
         if "txt_attn.proj" in k:
-            k = k.replace("txt_attn.proj ", "txt_attn_proj")
+            k = k.replace("txt_attn.proj", "txt_attn_proj")
         if "txt_attn.qkv" in k:
             k = k.replace("txt_attn.qkv", "txt_attn_qkv")
         new_sd[k] = v
@@ -1160,7 +1160,7 @@ class HyVideoTextEmbedsLoad:
     RETURN_NAMES = ("hyvid_embeds",)
     FUNCTION = "load"
     CATEGORY = "HunyuanVideoWrapper"
-    DESCTIPTION = "Load the saved text embeds"
+    DESCRIPTION = "Load the saved text embeds"
 
 
     def load(self, embeds):

@@ -1,8 +1,27 @@
 import importlib.metadata
 import torch
-import logging
-logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
-log = logging.getLogger(__name__)
+import os
+from typing import Optional
+
+# Import enterprise logging configuration
+try:
+    from .logging_config import get_logger, setup_logging
+
+    # Setup logging (only if not already configured)
+    if not os.environ.get('HYVIDEO_LOGGING_CONFIGURED'):
+        log_level = os.environ.get('HYVIDEO_LOG_LEVEL', 'INFO')
+        log_file = os.environ.get('HYVIDEO_LOG_FILE', None)
+        json_logs = os.environ.get('HYVIDEO_JSON_LOGS', 'false').lower() == 'true'
+
+        setup_logging(level=log_level, log_file=log_file, json_logs=json_logs)
+        os.environ['HYVIDEO_LOGGING_CONFIGURED'] = '1'
+
+    log = get_logger(__name__)
+except ImportError:
+    # Fallback to basic logging if enterprise logging not available
+    import logging
+    logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
+    log = logging.getLogger(__name__)
 
 def check_diffusers_version():
     try:

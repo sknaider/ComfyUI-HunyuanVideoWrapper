@@ -58,7 +58,11 @@ class HyVideoEmptyTextEmbeds:
         device = mm.text_encoder_device()
         offload_device = mm.text_encoder_offload_device()
         
-        prompt_embeds_dict = torch.load(os.path.join(script_directory, "hunyuan_empty_prompt_embeds_dict.pt"))
+        prompt_embeds_dict = torch.load(
+            os.path.join(script_directory, "hunyuan_empty_prompt_embeds_dict.pt"),
+            map_location='cpu',
+            weights_only=True
+        )
         return (prompt_embeds_dict,)
 
 #region Inverse Sampling
@@ -151,8 +155,8 @@ class HyVideoInverseSampler:
         
         try:
             torch.cuda.reset_peak_memory_stats(device)
-        except:
-            pass
+        except (RuntimeError, AttributeError) as e:
+            log.debug(f"Failed to reset peak memory stats: {e}")
         
         pipeline.scheduler.set_timesteps(steps, device=device)
         timesteps = pipeline.scheduler.timesteps
@@ -268,8 +272,8 @@ class HyVideoInverseSampler:
         print_memory(device)
         try:
             torch.cuda.reset_peak_memory_stats(device)
-        except:
-            pass
+        except (RuntimeError, AttributeError) as e:
+            log.debug(f"Failed to reset peak memory stats: {e}")
         
         if force_offload:
             if model["manual_offloading"]:
@@ -372,8 +376,8 @@ class HyVideoReSampler:
         
         try:
             torch.cuda.reset_peak_memory_stats(device)
-        except:
-            pass
+        except (RuntimeError, AttributeError) as e:
+            log.debug(f"Failed to reset peak memory stats: {e}")
         
         pipeline.scheduler.set_timesteps(steps, device=device)
         timesteps = pipeline.scheduler.timesteps
@@ -477,9 +481,9 @@ class HyVideoReSampler:
         print_memory(device)
         try:
             torch.cuda.reset_peak_memory_stats(device)
-        except:
-            pass
-        
+        except (RuntimeError, AttributeError) as e:
+            log.debug(f"Failed to reset peak memory stats: {e}")
+
         if force_offload:
             if model["manual_offloading"]:
                 transformer.to(offload_device)
@@ -575,8 +579,8 @@ class HyVideoPromptMixSampler:
         
         try:
             torch.cuda.reset_peak_memory_stats(device)
-        except:
-            pass
+        except (RuntimeError, AttributeError) as e:
+            log.debug(f"Failed to reset peak memory stats: {e}")
         
         pipeline.scheduler.set_timesteps(steps, device=device)
         timesteps = pipeline.scheduler.timesteps
@@ -718,9 +722,9 @@ class HyVideoPromptMixSampler:
         print_memory(device)
         try:
             torch.cuda.reset_peak_memory_stats(device)
-        except:
-            pass
-        
+        except (RuntimeError, AttributeError) as e:
+            log.debug(f"Failed to reset peak memory stats: {e}")
+
         if force_offload:
             if model["manual_offloading"]:
                 transformer.to(offload_device)
